@@ -1,4 +1,3 @@
-#pragma once
 enum class EventCategory { None = 0, Mouse, Keyboard, Window, Focus };
 
 enum class EventType {
