@@ -1,7 +1,9 @@
 #include <memory>
 
 #include "element/BaseElement.hpp"
+#include "element/flex/flex.hpp"
 #include "element/flow/flow.hpp"
+#include "element/image/image.hpp"
 #include "element/surface/surface.hpp"
 #include "element/flex/flex.hpp"
 #include "element/text/text.hpp"
