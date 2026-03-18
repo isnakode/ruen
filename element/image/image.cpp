@@ -57,11 +57,10 @@ void WImage::layout(Offset position, Size availableSize) {
     float finalW = w * scale;
     float finalH = h * scale;
 
-    // Center the image within the target layout box if needed
-    // (For now, we just fill the box bounding and let D2D1 stretch it,
-    // but calculating finalW and finalH prevents unnatural stretching if D2D1
-    // uses the exact rect passed to DrawBitmap).
-    rect.setSize({targetW, targetH});
+    // Center the image within the target layout box
+    rect.x = position.x + (targetW - finalW) / 2.0f;
+    rect.y = position.y + (targetH - finalH) / 2.0f;
+    rect.setSize({finalW, finalH});
   }
 }
 
