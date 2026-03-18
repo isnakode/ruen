@@ -181,31 +181,45 @@ void Renderer::drawPath(const PathBlueprint& pb) {
 
 };
 void Renderer::drawBitmap(IWICBitmapFrameDecode* frame, Rect rect) {
-  ComPtr<IWICFormatConverter> converter;
-  ID2D1Bitmap* d2dBitmap = nullptr;
-  HRESULT hr = imgFactory->CreateFormatConverter(converter.GetAddressOf());
-  if (FAILED(hr)) {
-    ShowError(L"error");
+  if (!frame || !target) return;
+
+  auto it = bitmapCache.find(frame);
+  if (it == bitmapCache.end()) {
+    ComPtr<IWICFormatConverter> converter;
+    HRESULT hr = imgFactory->CreateFormatConverter(converter.GetAddressOf());
+    if (FAILED(hr)) {
+      ShowError(L"error creating format converter");
+      return;
+    }
+    hr = converter->Initialize(
+        frame,
+        GUID_WICPixelFormat32bppPBGRA,
+        WICBitmapDitherTypeNone,
+        nullptr,
+        0.0,
+        WICBitmapPaletteTypeCustom
+    );
+    if (FAILED(hr)) {
+      ShowError(L"error initializing format converter");
+      return;
+    }
+
+    ComPtr<ID2D1Bitmap> d2dBitmap;
+    hr = target->CreateBitmapFromWicBitmap(converter.Get(), NULL, d2dBitmap.GetAddressOf());
+    if (FAILED(hr)) {
+      ShowError(L"error creating d2d bitmap");
+      return;
+    }
+    bitmapCache[frame] = d2dBitmap;
+    it = bitmapCache.find(frame);
   }
-  hr = converter->Initialize(
-      frame,
-      GUID_WICPixelFormat32bppPBGRA,
-      WICBitmapDitherTypeNone,
-      nullptr,
-      0.0,
-      WICBitmapPaletteTypeCustom
-  );
-  if (FAILED(hr)) {
-    ShowError(L"error");
+
+  if (it != bitmapCache.end() && it->second) {
+    target->DrawBitmap(
+        it->second.Get(),
+        D2D1::RectF(rect.x, rect.y, rect.right(), rect.bottom())
+    );
   }
-  hr = target->CreateBitmapFromWicBitmap(converter.Get(), NULL, &d2dBitmap);
-  if (FAILED(hr)) {
-    ShowError(L"error");
-  }
-  target->DrawBitmap(
-      d2dBitmap,
-      D2D1::RectF(rect.x, rect.y, rect.right(), rect.bottom())
-  );
 };
 
 HRESULT Renderer::init() {

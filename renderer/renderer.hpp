@@ -17,6 +17,7 @@ class Renderer {
   ComPtr<ID2D1SolidColorBrush> defaultBrush;
   unordered_map<size_t, ComPtr<ID2D1SolidColorBrush>> brushCache;
   unordered_map<size_t, ComPtr<ID2D1PathGeometry>> geometryCache;
+  unordered_map<IWICBitmapFrameDecode*, ComPtr<ID2D1Bitmap>> bitmapCache;
 
   ID2D1SolidColorBrush* getBrush(uint32_t hex);
 
