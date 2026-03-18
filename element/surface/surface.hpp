@@ -8,6 +8,7 @@ struct WSurfaceOption {
 };
 
 struct WSurface : IElement {
+  WSurfaceOption option;
   uint32_t color;
   unique_ptr<IElement> child;
 

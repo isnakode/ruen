@@ -7,9 +7,17 @@ void WButton::draw(Renderer& engine) {
 
 void WButton::layout(Offset position, Size availableSize) {
   IElement::layout(position);
+
+  rect.w = option.width;
+  rect.h = option.height;
+
+  if (rect.w < 0 && availableSize.width >= 0) rect.w = availableSize.width;
+  if (rect.h < 0 && availableSize.height >= 0) rect.h = availableSize.height;
+
   if (child) {
-    child->layout(position, availableSize);
-    rect.setSize(child->rect.size());
+    child->layout(position, {rect.w, rect.h});
+    if (option.width < 0) rect.w = child->rect.w;
+    if (option.height < 0) rect.h = child->rect.h;
   }
 }
 void WButton::handle(const Event& event) {
@@ -18,7 +26,7 @@ void WButton::handle(const Event& event) {
   }
 }
 
-WButton::WButton(WButtonOption option, unique_ptr<IElement> child) {
+WButton::WButton(WButtonOption option, unique_ptr<IElement> child) : option(option) {
   this->rect.setSize({option.width, option.height});
   this->color = option.color;
   this->onClick = option.onClick;

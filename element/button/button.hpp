@@ -17,6 +17,7 @@ struct WButtonOption {
 };
 
 struct WButton : IElement {
+  WButtonOption option;
   uint32_t color;
   unique_ptr<IElement> child;
 

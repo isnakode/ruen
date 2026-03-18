@@ -51,7 +51,7 @@ void WImage::layout(Offset position, Size availableSize) {
     // Both targetW and targetH are defined. We should fit the image inside the target dimensions, keeping aspect ratio.
     float scaleX = targetW / (float)w;
     float scaleY = targetH / (float)h;
-    float scale = std::min(scaleX, scaleY);
+    float scale = (std::min)(scaleX, scaleY);
 
     // Calculate aspect-ratio-correct dimensions
     float finalW = w * scale;

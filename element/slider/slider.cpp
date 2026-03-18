@@ -36,7 +36,7 @@ void WSlider::handle(const Event& event) {
       event.type == EventType::MouseMove) {
     auto mouseEvt = static_cast<const MouseEvent*>(&event);
     float localX = mouseEvt->x - this->rect.x;
-    value = std::clamp(localX / this->rect.w, 0.0f, 1.0f);
+    value = (std::clamp)(localX / this->rect.w, 0.0f, 1.0f);
 
     isDirty = true;
     if (onChange) onChange(value);
