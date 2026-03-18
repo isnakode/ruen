@@ -12,7 +12,7 @@ Size WText::measure(Size availableSize) {
   return {0,0};
 }
 
-void WText::layout(Offset position) {
+void WText::layout(Offset position, Size availableSize) {
   IElement::layout(position);
   DWRITE_TEXT_METRICS metrics;
 

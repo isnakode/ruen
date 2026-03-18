@@ -5,10 +5,10 @@ void WButton::draw(Renderer& engine) {
   if (child) child->draw(engine);
 }
 
-void WButton::layout(Offset position) {
+void WButton::layout(Offset position, Size availableSize) {
   IElement::layout(position);
   if (child) {
-    child->layout(position);
+    child->layout(position, availableSize);
     rect.setSize(child->rect.size());
   }
 }

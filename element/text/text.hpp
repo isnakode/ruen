@@ -21,7 +21,7 @@ struct WText : IElement {
   WText( std::wstring text, WTextOption option);
 
   Size measure(Size availableSize) override;
-  void layout(Offset position) override;
+  void layout(Offset position, Size availableSize = Size::Auto()) override;
   void draw(Renderer& engine) override;
 
  private:

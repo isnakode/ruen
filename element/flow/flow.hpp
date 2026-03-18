@@ -21,7 +21,7 @@ struct WFlow : IElement {
   }
 
   void draw(Renderer& engine) override;
-  void layout(Offset position) override;
+  void layout(Offset position, Size availableSize = Size::Auto()) override;
   IElement* hitTest(Offset offset) override;
 };
 

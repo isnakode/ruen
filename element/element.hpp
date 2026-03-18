@@ -9,12 +9,12 @@ class Element : public IElement {
 
   void draw(Renderer& engine) override { child->draw(engine); }
 
-  void layout(Offset position) override {
+  void layout(Offset position, Size availableSize = Size::Auto()) override {
     IElement::layout(position);
 
     if (!child) child = compose();
 
-    child->layout(position);
+    child->layout(position, availableSize);
     this->rect.setSize(child->rect.size());
   }
 };

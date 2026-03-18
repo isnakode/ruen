@@ -5,7 +5,7 @@
 
 void WImage::draw(Renderer& engine) { engine.drawBitmap(frame.Get(), rect); }
 
-void WImage::layout(Offset position) {
+void WImage::layout(Offset position, Size availableSize) {
   IElement::layout(position);
 
   auto decoder = ImageCache::Get().getDecoder(path, source);

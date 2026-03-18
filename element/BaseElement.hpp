@@ -16,7 +16,7 @@ struct IElement {
 
   virtual Size measure(Size availableSize = Size::Auto()) { return {0, 0}; };
   virtual void draw(Renderer& engine) = 0;
-  virtual void layout(Offset position) {
+  virtual void layout(Offset position, Size availableSize = Size::Auto()) {
     this->rect.x = position.x;
     this->rect.y = position.y;
   };

@@ -146,6 +146,15 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         return 0;
       }
 
+      if (app && app->root) {
+        RECT rect;
+        GetClientRect(hwnd, &rect);
+        float dpi = float(GetDpiForWindow(hwnd));
+        float dpiScale = dpi / USER_DEFAULT_SCREEN_DPI;
+        Size size = { (rect.right - rect.left) / dpiScale, (rect.bottom - rect.top) / dpiScale };
+        app->root->layout({0, 0}, size);
+      }
+
       return 0;
     }
     case WM_PAINT: {
