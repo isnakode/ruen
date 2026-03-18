@@ -1,0 +1,23 @@
+#pragma once
+#include "../BaseElement.hpp"
+
+struct WCheckboxOption {
+  uint32_t color = 0xfff3c584;
+  std::function<void(bool value)> onChange = nullptr;
+};
+
+struct WCheckbox : IElement {
+  uint32_t color;
+  bool isChecked = false;
+
+  WCheckbox(WCheckboxOption option, bool value);
+
+  void draw(Renderer& engine) override;
+  void handle(const Event& event) override;
+  // void layout(Offset position) override;
+
+ private:
+  std::function<void(bool value)> onChange;
+};
+
+unique_ptr<WCheckbox> Checkbox(WCheckboxOption option, bool value);

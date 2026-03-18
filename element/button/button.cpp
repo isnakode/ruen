@@ -1,0 +1,30 @@
+#include "button.hpp"
+
+void WButton::draw(Renderer& engine) {
+  engine.drawRect(rect, color);
+  if (child) child->draw(engine);
+}
+
+void WButton::layout(Offset position) {
+  IElement::layout(position);
+  if (child) {
+    child->layout(position);
+    rect.setSize(child->rect.size());
+  }
+}
+void WButton::handle(const Event& event) {
+  if (event.type == EventType::MouseDown && onClick) {
+    onClick();
+  }
+}
+
+WButton::WButton(WButtonOption option, unique_ptr<IElement> child) {
+  this->rect.setSize({option.width, option.height});
+  this->color = option.color;
+  this->onClick = option.onClick;
+  this->child = std::move(child);
+}
+
+unique_ptr<WButton> Button(WButtonOption option, unique_ptr<IElement> child) {
+  return make_unique<WButton>(option, std::move(child));
+}
