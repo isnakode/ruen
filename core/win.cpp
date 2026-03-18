@@ -67,6 +67,7 @@ struct App {
   Renderer engine;
   unique_ptr<IElement> root;
   IElement* currentHit = nullptr;
+  IElement* focusedElement = nullptr;
 };
 
 LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -117,6 +118,25 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
       if (const auto hit = app->root->hitTest({x, y})) {
         app->currentHit = hit;
+
+        if (app->focusedElement != hit) {
+          if (app->focusedElement) {
+            Event blurEvent;
+            blurEvent.type = EventType::FocusLost;
+            blurEvent.category = EventCategory::Focus;
+            app->focusedElement->handle(blurEvent);
+            if (app->focusedElement->isDirty) {
+               InvalidateRect(hwnd, NULL, FALSE);
+               app->focusedElement->isDirty = false;
+            }
+          }
+          app->focusedElement = hit;
+          Event focusEvent;
+          focusEvent.type = EventType::FocusGained;
+          focusEvent.category = EventCategory::Focus;
+          hit->handle(focusEvent);
+        }
+
         auto event = MouseEvent(x, y, MouseButton::LEFT);
         event.type = EventType::MouseDown;
         hit->handle(event);
@@ -130,12 +150,49 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
           InvalidateRect(hwnd, &rc, FALSE);
           hit->isDirty = false;
         }
+      } else {
+        if (app->focusedElement) {
+          Event blurEvent;
+          blurEvent.type = EventType::FocusLost;
+          blurEvent.category = EventCategory::Focus;
+          app->focusedElement->handle(blurEvent);
+          if (app->focusedElement->isDirty) {
+             InvalidateRect(hwnd, NULL, FALSE);
+             app->focusedElement->isDirty = false;
+          }
+          app->focusedElement = nullptr;
+        }
       }
       return 0;
     }
     case WM_LBUTTONUP: {
       App* app = reinterpret_cast<App*>(GetWindowLongPtr(hwnd, GWLP_USERDATA));
       app->currentHit = nullptr;
+      return 0;
+    }
+    case WM_KEYDOWN: {
+      App* app = reinterpret_cast<App*>(GetWindowLongPtr(hwnd, GWLP_USERDATA));
+      if (app && app->focusedElement) {
+        KeyEvent event(wParam, (lParam & 0x40000000) != 0);
+        event.type = EventType::KeyDown;
+        app->focusedElement->handle(event);
+        if (app->focusedElement->isDirty) {
+          InvalidateRect(hwnd, NULL, FALSE);
+          app->focusedElement->isDirty = false;
+        }
+      }
+      return 0;
+    }
+    case WM_CHAR: {
+      App* app = reinterpret_cast<App*>(GetWindowLongPtr(hwnd, GWLP_USERDATA));
+      if (app && app->focusedElement) {
+        CharEvent event(static_cast<wchar_t>(wParam));
+        app->focusedElement->handle(event);
+        if (app->focusedElement->isDirty) {
+          InvalidateRect(hwnd, NULL, FALSE);
+          app->focusedElement->isDirty = false;
+        }
+      }
       return 0;
     }
     case WM_SIZE: {

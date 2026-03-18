@@ -27,6 +27,7 @@ add_executable(ruen WIN32
     element/radio/radio.cpp
     element/slider/slider.cpp
     element/button/button.cpp
+    element/input/input.cpp
     element/surface/surface.cpp
     element/padding/padding.cpp
     element/checkbox/checkbox.cpp

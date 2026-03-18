@@ -49,4 +49,17 @@ struct MouseEvent : Event {
 struct KeyEvent : Event {
   int key;
   bool repeat;
+
+  KeyEvent(int key, bool repeat) : key(key), repeat(repeat) {
+    category = EventCategory::Keyboard;
+  }
+};
+
+struct CharEvent : Event {
+  wchar_t character;
+
+  CharEvent(wchar_t character) : character(character) {
+    type = EventType::CharInput;
+    category = EventCategory::Keyboard;
+  }
 };

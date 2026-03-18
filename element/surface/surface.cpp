@@ -9,18 +9,18 @@ void WSurface::layout(Offset position, Size availableSize) {
   IElement::layout(position);
 
   // Surface should use availableSize if it doesn't have a fixed size
-  if (this->rect.w == SIZE_AUTO && availableSize.width != SIZE_AUTO) {
+  if (this->rect.w < 0 && availableSize.width >= 0) {
     this->rect.w = availableSize.width;
   }
-  if (this->rect.h == SIZE_AUTO && availableSize.height != SIZE_AUTO) {
+  if (this->rect.h < 0 && availableSize.height >= 0) {
     this->rect.h = availableSize.height;
   }
 
   if (child) {
     child->layout(position, {this->rect.w, this->rect.h});
     // If surface had auto size and child computed a size, use child's size
-    if (this->rect.w == SIZE_AUTO) this->rect.w = child->rect.w;
-    if (this->rect.h == SIZE_AUTO) this->rect.h = child->rect.h;
+    if (this->rect.w < 0) this->rect.w = child->rect.w;
+    if (this->rect.h < 0) this->rect.h = child->rect.h;
   }
 }
 

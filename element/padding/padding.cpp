@@ -6,11 +6,11 @@ void WPadding::layout(Offset position, Size availableSize) {
   rect.setPosition(position);
 
   Size childAvailableSize = availableSize;
-  if (childAvailableSize.width != SIZE_AUTO) {
+  if (childAvailableSize.width >= 0) {
     childAvailableSize.width -= (left + right);
     if (childAvailableSize.width < 0) childAvailableSize.width = 0;
   }
-  if (childAvailableSize.height != SIZE_AUTO) {
+  if (childAvailableSize.height >= 0) {
     childAvailableSize.height -= (top + bottom);
     if (childAvailableSize.height < 0) childAvailableSize.height = 0;
   }
