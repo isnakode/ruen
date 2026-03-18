@@ -1,9 +1,7 @@
 #include <memory>
 
 #include "element/BaseElement.hpp"
-#include "element/flex/flex.hpp"
 #include "element/flow/flow.hpp"
-#include "element/image/image.hpp"
 #include "element/surface/surface.hpp"
 #include "element/flex/flex.hpp"
 #include "element/text/text.hpp"
@@ -121,11 +119,11 @@ unique_ptr<IElement> startApp() {
 
   // App Layout
   return ui::column(
-    titleBar,
+    std::move(titleBar),
     ui::flex(1,
       ui::row(
-        sidebar,
-        mainContent
+        std::move(sidebar),
+        std::move(mainContent)
       )
     )
   );
