@@ -33,12 +33,14 @@ WImage::WImage(
   rect.setSize({option.width, option.height});
 }
 
-unique_ptr<WImage> ImageFile(std::wstring path, const WImageOption& option) {
+namespace ui {
+unique_ptr<WImage> imageFile(std::wstring path, const WImageOption& option) {
   return make_unique<WImage>(path, ImageSource::FILE, option);
 }
 
-unique_ptr<WImage> ImageNetwork(std::wstring url, const WImageOption& option) {
+unique_ptr<WImage> imageNetwork(std::wstring url, const WImageOption& option) {
   return make_unique<WImage>(url, ImageSource::NETWORK, option);
+}
 }
 
 // todo: perbaiki/rapihin implementasi image, messy banget

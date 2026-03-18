@@ -29,6 +29,8 @@ WPadding::WPadding(PaddingData padding, unique_ptr<IElement> child) {
   this->child = std::move(child);
 }
 
-unique_ptr<WPadding> Padding(PaddingData padding, unique_ptr<IElement> child) {
+namespace ui {
+unique_ptr<WPadding> padding(PaddingData padding, unique_ptr<IElement> child) {
   return make_unique<WPadding>(padding, std::move(child));
+}
 }

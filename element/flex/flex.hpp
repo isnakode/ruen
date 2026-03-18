@@ -1,8 +1,7 @@
 #pragma once
 #include "../BaseElement.hpp"
-#include "../IFlexible.hpp"
 
-struct WFlex : IElement, IFlexible {
+struct WFlex : IElement {
   unique_ptr<IElement> child;
 
   WFlex(unsigned int flex_value, unique_ptr<IElement> child);

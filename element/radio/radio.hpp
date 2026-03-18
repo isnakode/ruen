@@ -22,4 +22,6 @@ struct WRadio : IElement {
   std::function<void(bool value)> onChange;
 };
 
-unique_ptr<WRadio> Radio(WRadioOption option, bool value);
+namespace ui {
+unique_ptr<WRadio> radio(WRadioOption option, bool value);
+}

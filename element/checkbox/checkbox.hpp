@@ -20,4 +20,6 @@ struct WCheckbox : IElement {
   std::function<void(bool value)> onChange;
 };
 
-unique_ptr<WCheckbox> Checkbox(WCheckboxOption option, bool value);
+namespace ui {
+unique_ptr<WCheckbox> checkbox(WCheckboxOption option, bool value);
+}

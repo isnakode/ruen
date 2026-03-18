@@ -23,4 +23,6 @@ struct WSlider : IElement {
   std::function<void(float value)> onChange;
 };
 
-unique_ptr<WSlider> Slider(WSliderOption option);
+namespace ui {
+unique_ptr<WSlider> slider(WSliderOption option);
+}

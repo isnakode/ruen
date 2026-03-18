@@ -11,4 +11,6 @@ struct WPadding : IElement {
   void layout(Offset position, Size availableSize = Size::Auto()) override;
 };
 
-unique_ptr<WPadding> Padding(PaddingData padding, unique_ptr<IElement> child);
+namespace ui {
+unique_ptr<WPadding> padding(PaddingData padding, unique_ptr<IElement> child);
+}

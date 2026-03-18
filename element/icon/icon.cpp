@@ -8,4 +8,6 @@ void WIcon::draw(Renderer& engine) {
 
 WIcon::WIcon(IconID id) : id(id) { rect.setSize({20, 20}); }
 
-unique_ptr<WIcon> Icon(IconID id) { return make_unique<WIcon>(id); }
+namespace ui {
+unique_ptr<WIcon> icon(IconID id) { return make_unique<WIcon>(id); }
+}
