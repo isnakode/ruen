@@ -23,7 +23,7 @@ struct WButton : IElement {
   WButton(WButtonOption option, unique_ptr<IElement> child);
 
   void draw(Renderer& engine) override;
-  void layout(Offset position) override;
+  void layout(Offset position, Size availableSize = Size::Auto()) override;
   void handle(const Event& event) override;
 
  private:

@@ -2,9 +2,20 @@
 
 void WPadding::draw(Renderer& engine) { child->draw(engine); }
 
-void WPadding::layout(Offset position) {
+void WPadding::layout(Offset position, Size availableSize) {
   rect.setPosition(position);
-  child->layout({position.x + left, position.y + top});
+
+  Size childAvailableSize = availableSize;
+  if (childAvailableSize.width != SIZE_AUTO) {
+    childAvailableSize.width -= (left + right);
+    if (childAvailableSize.width < 0) childAvailableSize.width = 0;
+  }
+  if (childAvailableSize.height != SIZE_AUTO) {
+    childAvailableSize.height -= (top + bottom);
+    if (childAvailableSize.height < 0) childAvailableSize.height = 0;
+  }
+
+  child->layout({position.x + left, position.y + top}, childAvailableSize);
 
   rect.w = child->rect.w + (left + right);
   rect.h = child->rect.h + (top + bottom);

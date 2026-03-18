@@ -8,7 +8,7 @@ struct WPadding : IElement {
   WPadding(PaddingData padding, unique_ptr<IElement> child);
 
   void draw(Renderer& engine) override;
-  void layout(Offset position) override;
+  void layout(Offset position, Size availableSize = Size::Auto()) override;
 };
 
 unique_ptr<WPadding> Padding(PaddingData padding, unique_ptr<IElement> child);

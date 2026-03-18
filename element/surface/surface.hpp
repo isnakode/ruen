@@ -15,7 +15,7 @@ struct WSurface : IElement {
 
   Size measure(Size size) override { return {0, 0}; };
   void draw(Renderer& engine) override;
-  void layout(Offset position) override;
+  void layout(Offset position, Size availableSize = Size::Auto()) override;
 };
 
 namespace  ui

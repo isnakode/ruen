@@ -14,7 +14,7 @@ struct WCheckbox : IElement {
 
   void draw(Renderer& engine) override;
   void handle(const Event& event) override;
-  // void layout(Offset position) override;
+  // void layout(Offset position, Size availableSize = Size::Auto()) override;
 
  private:
   std::function<void(bool value)> onChange;

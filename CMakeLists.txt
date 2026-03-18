@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.42)  # Versi CMake yang mendukung C++23
+cmake_minimum_required(VERSION 3.28)  # Versi CMake yang mendukung C++23
 project(ruen LANGUAGES CXX)
 
 # Aktifkan C++23

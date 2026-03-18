@@ -15,7 +15,7 @@ struct WImage : IElement {
   WImage(std::wstring path, ImageSource source, const WImageOption& option);
 
   void draw(Renderer& engine) override;
-  void layout(Offset position) override;
+  void layout(Offset position, Size availableSize = Size::Auto()) override;
 };
 
 unique_ptr<WImage> ImageFile(std::wstring path, const WImageOption& option);
