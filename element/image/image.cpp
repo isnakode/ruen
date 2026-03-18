@@ -2,6 +2,7 @@
 
 #include <intsafe.h>
 #include <wrl/client.h>
+#include <algorithm>
 
 void WImage::draw(Renderer& engine) { engine.drawBitmap(frame.Get(), rect); }
 
@@ -13,14 +14,33 @@ void WImage::layout(Offset position, Size availableSize) {
   decoder->GetFrame(0, frame.GetAddressOf());
   UINT w, h;
   frame->GetSize(&w, &h);
-  if (rect.w < 0 && rect.h < 0) {
+
+  float targetW = rect.w;
+  float targetH = rect.h;
+
+  // Apply available constraints if dimensions are unset
+  if (targetW < 0 && availableSize.width != SIZE_AUTO) {
+      targetW = availableSize.width;
+  }
+  if (targetH < 0 && availableSize.height != SIZE_AUTO) {
+      targetH = availableSize.height;
+  }
+
+  // Calculate final layout based on provided constraints
+  if (targetW < 0 && targetH < 0) {
     rect.setSize({(float)w, (float)h});
-  } else if (rect.w >= 0 && rect.h < 0) {
-    float div = w / rect.w;
-    rect.setSize({rect.w, h / div});
-  } else if (rect.w < 0 && rect.h >= 0) {
-    float div = h / rect.h;
-    rect.setSize({w / div, rect.h});
+  } else if (targetW >= 0 && targetH < 0) {
+    float div = w / targetW;
+    rect.setSize({targetW, h / div});
+  } else if (targetW < 0 && targetH >= 0) {
+    float div = h / targetH;
+    rect.setSize({w / div, targetH});
+  } else {
+      // Both targetW and targetH are defined, either by option or flex layout
+      // We should fit the image inside while keeping aspect ratio, or stretch.
+      // Typically an image should fill the container if both are set, or use an object-fit equivalent.
+      // We'll just set it to the target size for now so it fully respects flex boundaries.
+      rect.setSize({targetW, targetH});
   }
 }
 
