@@ -162,7 +162,6 @@ void Renderer::drawText(
 };
 
 void Renderer::drawPolyLine(const vector<Point>& points, bool closed) {
-  PathBlueprint pb;
   PathBuilder builder;
   if (points.size() < 2) return;
 
@@ -174,11 +173,11 @@ void Renderer::drawPolyLine(const vector<Point>& points, bool closed) {
 
   if (closed) builder.z();
 
-  drawPath(pb);
+  drawPath(builder.build());
 };
 
 void Renderer::drawPath(const PathBlueprint& pb) {
-
+  drawGeometry(pb, {1.0f, 1.0f}, {0.0f, 0.0f});
 };
 void Renderer::drawBitmap(IWICBitmapFrameDecode* frame, Rect rect) {
   if (!frame || !target) return;

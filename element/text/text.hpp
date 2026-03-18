@@ -12,6 +12,7 @@ struct WTextOption {
   float fontSize{14.0f};
   TextWrap wrapMode{TextWrap::WhiteSpace};
   TextAlign alignment{TextAlign::Left};
+  uint32_t color{0xff000000};
 };
 
 struct WText : IElement {

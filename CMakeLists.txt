@@ -29,6 +29,7 @@ add_executable(ruen WIN32
     element/button/button.cpp
     element/input/input.cpp
     element/surface/surface.cpp
+    element/placeholder/placeholder.cpp
     element/padding/padding.cpp
     element/checkbox/checkbox.cpp
     element/progressbar/progressbar.cpp

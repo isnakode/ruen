@@ -4,7 +4,7 @@
 
 void WText::draw(Renderer& engine) {
   if (cachedLayout) {
-    engine.drawText(cachedLayout.Get(), rect.position(), 0xff000000);
+    engine.drawText(cachedLayout.Get(), rect.position(), option.color);
   }
 }
 
