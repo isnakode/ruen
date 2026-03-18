@@ -38,9 +38,9 @@ void WFlow::layout(Offset pos, Size availableSize) {
   // Calculate space for flex elements
   float spaceForFlex = 0;
   if (totalFlex > 0) {
-    if (direction == FlowDirection::Col && availableSize.height != SIZE_AUTO) {
+    if (direction == FlowDirection::Col && availableSize.height >= 0) {
       spaceForFlex = (std::max)(0.0f, availableSize.height - fixedSpace);
-    } else if (direction == FlowDirection::Row && availableSize.width != SIZE_AUTO) {
+    } else if (direction == FlowDirection::Row && availableSize.width >= 0) {
       spaceForFlex = (std::max)(0.0f, availableSize.width - fixedSpace);
     }
   }

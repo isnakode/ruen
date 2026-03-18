@@ -31,10 +31,10 @@ void WImage::layout(Offset position, Size availableSize) {
   float targetH = option.height;
 
   // Apply available constraints if dimensions are unset
-  if (targetW < 0 && availableSize.width != SIZE_AUTO) {
+  if (targetW < 0 && availableSize.width >= 0) {
       targetW = availableSize.width;
   }
-  if (targetH < 0 && availableSize.height != SIZE_AUTO) {
+  if (targetH < 0 && availableSize.height >= 0) {
       targetH = availableSize.height;
   }
 
