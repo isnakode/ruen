@@ -153,6 +153,10 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         float dpiScale = dpi / USER_DEFAULT_SCREEN_DPI;
         Size size = { (rect.right - rect.left) / dpiScale, (rect.bottom - rect.top) / dpiScale };
         app->root->layout({0, 0}, size);
+
+        // Force the window to repaint when resizing,
+        // especially when sizing down where parts are clipped and usually ignored.
+        InvalidateRect(hwnd, NULL, FALSE);
       }
 
       return 0;
