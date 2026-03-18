@@ -27,6 +27,8 @@ WCheckbox::WCheckbox(WCheckboxOption option, bool value) {
   rect.setSize({20, 20});
 }
 
-unique_ptr<WCheckbox> Checkbox(WCheckboxOption option, bool value) {
+namespace ui {
+unique_ptr<WCheckbox> checkbox(WCheckboxOption option, bool value) {
   return make_unique<WCheckbox>(option, value);
+}
 }

@@ -16,4 +16,6 @@ struct WProgressBar : IElement {
   void draw(Renderer& engine) override;
 };
 
-unique_ptr<WProgressBar> ProgressBar(WProgressBarOption option);
+namespace ui {
+unique_ptr<WProgressBar> progressBar(WProgressBarOption option);
+}

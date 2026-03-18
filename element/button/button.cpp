@@ -25,6 +25,8 @@ WButton::WButton(WButtonOption option, unique_ptr<IElement> child) {
   this->child = std::move(child);
 }
 
-unique_ptr<WButton> Button(WButtonOption option, unique_ptr<IElement> child) {
+namespace ui {
+unique_ptr<WButton> button(WButtonOption option, unique_ptr<IElement> child) {
   return make_unique<WButton>(option, std::move(child));
+}
 }

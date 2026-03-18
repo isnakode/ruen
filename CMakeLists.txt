@@ -19,17 +19,18 @@ add_executable(ruen WIN32
 
     renderer/renderer.cpp
 
-    # element/icon/icon.cpp
+    element/icon/icon.cpp
     element/text/text.cpp
     element/flow/flow.cpp 
-    # element/image/image.cpp
-    # element/radio/radio.cpp
-    # element/slider/slider.cpp
-    # element/button/button.cpp
+    element/flex/flex.cpp
+    element/image/image.cpp
+    element/radio/radio.cpp
+    element/slider/slider.cpp
+    element/button/button.cpp
     element/surface/surface.cpp
-    # element/padding/padding.cpp
-    # element/checkbox/checkbox.cpp
-    # element/ProgressBar/ProgressBar.cpp
+    element/padding/padding.cpp
+    element/checkbox/checkbox.cpp
+    element/progressbar/progressbar.cpp
 )
 
 

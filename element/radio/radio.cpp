@@ -24,6 +24,8 @@ WRadio::WRadio(WRadioOption option, bool value) {
   color = option.color;
 }
 
-unique_ptr<WRadio> Radio(WRadioOption option, bool value) {
+namespace ui {
+unique_ptr<WRadio> radio(WRadioOption option, bool value) {
   return make_unique<WRadio>(option, value);
+}
 }

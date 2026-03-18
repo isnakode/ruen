@@ -30,4 +30,6 @@ struct WButton : IElement {
   std::function<void()> onClick;
 };
 
-unique_ptr<WButton> Button(WButtonOption option, unique_ptr<IElement> child);
+namespace ui {
+unique_ptr<WButton> button(WButtonOption option, unique_ptr<IElement> child);
+}

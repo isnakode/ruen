@@ -43,6 +43,8 @@ void WSlider::handle(const Event& event) {
   }
 }
 
-unique_ptr<WSlider> Slider(WSliderOption option) {
+namespace ui {
+unique_ptr<WSlider> slider(WSliderOption option) {
   return make_unique<WSlider>(option);
+}
 }

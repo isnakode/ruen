@@ -1,8 +1,7 @@
 #include "flex.hpp"
 
 WFlex::WFlex(unsigned int flex_value, unique_ptr<IElement> child) {
-  this->IElement::flex = flex_value;
-  this->IFlexible::flex = flex_value;
+  this->flex = flex_value;
   this->child = std::move(child);
 }
 

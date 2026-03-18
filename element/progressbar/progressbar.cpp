@@ -1,4 +1,4 @@
-#include "ProgressBar.hpp"
+#include "progressbar.hpp"
 
 void WProgressBar::draw(Renderer& engine) {
   engine.drawRect(rect, 0xffeeeeee);
@@ -13,6 +13,8 @@ WProgressBar::WProgressBar(WProgressBarOption option) {
   this->value = option.value;
 }
 
-unique_ptr<WProgressBar> ProgressBar(WProgressBarOption option) {
+namespace ui {
+unique_ptr<WProgressBar> progressBar(WProgressBarOption option) {
   return make_unique<WProgressBar>(option);
+}
 }

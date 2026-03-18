@@ -10,4 +10,6 @@ struct WIcon : IElement {
   void draw(Renderer& engine) override;
 };
 
-unique_ptr<WIcon> Icon(IconID id);
+namespace ui {
+unique_ptr<WIcon> icon(IconID id);
+}

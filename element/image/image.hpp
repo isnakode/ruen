@@ -18,5 +18,7 @@ struct WImage : IElement {
   void layout(Offset position, Size availableSize = Size::Auto()) override;
 };
 
-unique_ptr<WImage> ImageFile(std::wstring path, const WImageOption& option);
-unique_ptr<WImage> ImageNetwork(std::wstring url, const WImageOption& option);
+namespace ui {
+unique_ptr<WImage> imageFile(std::wstring path, const WImageOption& option);
+unique_ptr<WImage> imageNetwork(std::wstring url, const WImageOption& option);
+}
