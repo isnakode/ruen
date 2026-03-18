@@ -11,6 +11,7 @@ struct WImage : IElement {
   std::wstring path;
   ImageSource source;
   ComPtr<IWICBitmapFrameDecode> frame;
+  WImageOption option;
 
   WImage(std::wstring path, ImageSource source, const WImageOption& option);
 

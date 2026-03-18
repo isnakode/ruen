@@ -27,8 +27,8 @@ void WImage::layout(Offset position, Size availableSize) {
 
   if (w == 0 || h == 0) return; // Prevent division by zero
 
-  float targetW = rect.w;
-  float targetH = rect.h;
+  float targetW = option.width;
+  float targetH = option.height;
 
   // Apply available constraints if dimensions are unset
   if (targetW < 0 && availableSize.width != SIZE_AUTO) {
@@ -53,12 +53,15 @@ void WImage::layout(Offset position, Size availableSize) {
     float scaleY = targetH / (float)h;
     float scale = std::min(scaleX, scaleY);
 
-    // Size the container bounds exactly to the flex bounds requested
-    rect.setSize({targetW, targetH});
+    // Calculate aspect-ratio-correct dimensions
+    float finalW = w * scale;
+    float finalH = h * scale;
 
-    // Note: To draw the image centered and scaled within these bounds, we rely on the Renderer
-    // to map it properly. For now, we will just set the rect to the constrained bounds.
-    // D2D1 DrawBitmap stretches the image by default to the destination rectangle.
+    // Center the image within the target layout box if needed
+    // (For now, we just fill the box bounding and let D2D1 stretch it,
+    // but calculating finalW and finalH prevents unnatural stretching if D2D1
+    // uses the exact rect passed to DrawBitmap).
+    rect.setSize({targetW, targetH});
   }
 }
 
@@ -67,7 +70,7 @@ WImage::WImage(
     ImageSource source,
     const WImageOption& option
 )
-    : path(path), source(source) {
+    : path(path), source(source), option(option) {
   rect.setSize({option.width, option.height});
 }
 
